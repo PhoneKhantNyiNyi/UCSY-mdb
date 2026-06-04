@@ -1,0 +1,226 @@
+:root{
+    --primary:#0d6efd;
+    --bg1:#f7fbff;
+    --muted:#6c757d;
+}
+
+*{box-sizing:border-box}
+body{
+    background: linear-gradient(180deg, var(--bg1), #ffffff 60%);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    color:#222;
+    margin:0;
+    padding:0;
+    display:flex;
+    flex-direction:column;
+    min-height:100vh;
+}
+
+.title{font-size:2rem; font-weight:600; margin:0.5rem 0}
+.lead{font-size:1.05rem; color:var(--muted)}
+
+.navbar-brand{font-weight:700}
+
+.card{border:0}
+/* Use CSS variable for card background so dark mode can override */
+.card{background:var(--card-bg, #fff)}
+
+.list-group-item{border:0; border-radius:8px; margin-bottom:8px; background:#fff; box-shadow:0 1px 3px rgba(16,24,40,0.03)}
+
+.btn-primary{background:linear-gradient(180deg,var(--primary),#0056d6); border:none; border-radius:10px; padding:14px 18px}
+.btn-primary:active,.btn-primary:focus{box-shadow:0 0 0 0.2rem rgba(13,110,253,0.2)}
+
+main.container,
+main.container-fluid{flex:1; padding-top:1.25rem; padding-bottom:1.25rem}
+
+main.container{max-width:1100px}
+
+.content-block{border-radius:16px}
+.full-width-blocks .content-block{min-height:100%}
+
+.form-card{max-width:820px; margin:0 auto}
+.form-card{border:1px solid rgba(2,6,23,0.12) !important}
+.form-label{font-weight:600}
+.form-actions{display:flex; gap:0.5rem}
+
+.site-footer{background:transparent; padding:20px 0}
+
+footer{color:var(--muted); font-size:0.9rem}
+
+/* Dark mode uses the class on <html>, not on body */
+html.theme-dark body{
+    /* greyer dark theme (less black, more grey) */
+    --bg1:#2b2b2b;
+    --primary:#66b2ff;
+    --muted:#c7cbd0;
+    --accent:#8b5cf6;
+    --accent-2:#34d399;
+    --card-bg:#2f2f2f;
+    background: linear-gradient(180deg, var(--bg1), #252525 65%);
+    color:#ececec;
+}
+
+html.theme-dark .lead,
+html.theme-dark footer,
+html.theme-dark .comment-meta,
+html.theme-dark .text-muted,
+html.theme-dark .form-label,
+html.theme-dark .navbar .nav-link,
+html.theme-dark .navbar-brand,
+html.theme-dark h1,
+html.theme-dark h2,
+html.theme-dark h3,
+html.theme-dark h4,
+html.theme-dark h5,
+html.theme-dark h6,
+html.theme-dark p,
+html.theme-dark li,
+html.theme-dark strong{
+    color:#f8fafc;
+}
+
+html.theme-dark .navbar-light.bg-white,
+html.theme-dark .bg-white,
+html.theme-dark .card,
+html.theme-dark .comment-card,
+html.theme-dark .list-group-item,
+html.theme-dark .form-card,
+html.theme-dark .dropdown-menu{
+    background:var(--card-bg) !important;
+    color:#ececec;
+    border-color:rgba(255,255,255,0.06) !important;
+}
+
+html.theme-dark .form-control,
+html.theme-dark .form-select,
+html.theme-dark textarea,
+html.theme-dark input[type="text"],
+html.theme-dark input[type="number"],
+html.theme-dark input[type="search"]{
+    background:#2f2f2f;
+    color:#ececec;
+    border-color:rgba(255,255,255,0.08);
+}
+
+html.theme-dark .form-control::placeholder,
+html.theme-dark textarea::placeholder,
+html.theme-dark input::placeholder{
+    color:#94a3b8;
+}
+
+html.theme-dark .job-badge{
+    background:#2a2a2a;
+    color:#e6eef8;
+}
+
+html.theme-dark .badge-accent,
+html.theme-dark .badge-accent-2{
+    box-shadow:0 0 0 1px rgba(255,255,255,0.05) inset;
+}
+
+html.theme-dark .btn-outline-primary{
+    color:#dbeafe;
+    border-color:rgba(219,234,254,0.35);
+}
+
+html.theme-dark .btn-outline-primary:hover{
+    background:#1d4ed8;
+    color:#fff;
+}
+
+@media (max-width:576px){
+    .title{font-size:1.5rem}
+}
+
+/* Color palette and accents */
+:root{
+    --accent:#6f42c1;
+    --accent-2:#20c997;
+    --card-bg:#ffffff;
+    --glass: rgba(255,255,255,0.6);
+}
+
+/* Dark theme variables */
+/* Support both html.theme-dark (current script) and body.theme-dark (older variants) */
+html.theme-dark, body.theme-dark{
+    --bg1:#071025;
+    --primary:#66b2ff;
+    --muted:#9aa6b2;
+    --accent:#9256d1;
+    --accent-2:#2ec58a;
+    --card-bg:#07182a;
+    color: #e6eef8;
+}
+
+/* Hero styles */
+.hero{
+    background: linear-gradient(135deg,var(--primary), var(--accent));
+}
+.hero-mini{
+    background: linear-gradient(90deg, rgba(13,110,253,0.95), rgba(111,66,193,0.95));
+    padding:1.25rem;
+}
+.text-white-70{color:rgba(255,255,255,0.9)}
+
+/* Badges and job tags */
+.badge-accent{background:linear-gradient(180deg,var(--accent),#5a2fa8); color:#fff; padding:0.55rem 0.75rem; border-radius:999px}
+.badge-accent-2{background:linear-gradient(180deg,var(--accent-2),#1fa77a); color:#fff; padding:0.55rem 0.75rem; border-radius:999px}
+.job-badge{display:inline-block; background:#f1f5f9; color:#0f172a; padding:6px 10px; border-radius:999px; margin:3px 6px 3px 0; font-size:0.9rem}
+.theme-dark .job-badge{background:#0f172a; color:#dbeafe}
+
+/* Card and button micro-interactions */
+.card{transition:transform .18s ease, box-shadow .18s ease}
+.card:hover{transform:translateY(-4px); box-shadow:0 10px 30px rgba(16,24,40,0.08)}
+.btn-primary{transition:transform .12s ease, box-shadow .12s ease}
+.btn-primary:hover{transform:translateY(-2px); box-shadow:0 6px 18px rgba(13,110,253,0.12)}
+
+/* Comment / advice styles */
+.comments-section{width:100%; margin:2rem 0 0 0; padding:1rem 0 0 0}
+.comment-card{background:var(--card-bg); border-radius:8px; padding:1rem; box-shadow:0 6px 18px rgba(2,6,23,0.06); margin-bottom:1rem}
+.comment-meta{color:var(--muted); font-size:0.9rem; margin-bottom:0.5rem}
+.comment-body{font-size:0.98rem}
+
+/* Theme toggle button */
+.theme-toggle{background:transparent; border:1px solid rgba(2,6,23,0.06); padding:6px 10px; border-radius:8px}
+.theme-toggle:hover{background:rgba(2,6,23,0.03)}
+html.theme-dark .theme-toggle{border-color:rgba(255,255,255,0.08); color:var(--card-bg)}
+
+/* Subtle input styles for potential forms */
+input[type="text"], textarea, select{border-radius:8px; border:1px solid #e6eef8; padding:10px 12px}
+.form-control, .form-select, textarea{
+    border:1px solid rgba(2,6,23,0.18) !important;
+}
+
+/* Accessibility tweaks */
+.job-badge:focus, .btn-primary:focus{outline:3px solid rgba(13,110,253,0.12); outline-offset:2px}
+
+/* Fallback / base layout improvements when Bootstrap isn't available */
+/* Keep the site looking neat and centered even without external CSS */
+main.container{margin-left:auto; margin-right:auto}
+
+/* Navbar cleanup */
+.navbar{display:flex; align-items:center; padding:0.6rem 1rem; gap:1rem}
+.navbar .container{display:flex; align-items:center; justify-content:space-between; gap:1rem}
+.navbar-brand{font-weight:700; text-decoration:none; color:inherit}
+.navbar-nav{list-style:none; margin:0; padding:0; display:flex; gap:0.75rem; align-items:center}
+.navbar-nav .nav-item{display:inline-block}
+.nav-link{display:inline-block; padding:0.4rem 0.6rem; text-decoration:none; color:inherit; border-radius:6px}
+.nav-link:hover{background:rgba(2,6,23,0.04)}
+
+/* Dropdown fallback styling */
+.dropdown{position:relative}
+.dropdown-toggle{cursor:pointer}
+.dropdown-menu{position:absolute; left:0; top:100%; min-width:200px; background:var(--card-bg); border-radius:8px; box-shadow:0 6px 18px rgba(2,6,23,0.06); padding:0.4rem; z-index:50; display:none}
+.dropdown:hover .dropdown-menu{display:block}
+.dropdown-menu form{margin:0}
+.dropdown-item{display:block; padding:0.45rem 0.75rem; color:inherit; background:transparent; border:none; text-align:left; width:100%;}
+.dropdown-item:hover{background:rgba(2,6,23,0.04)}
+
+/* Make primary buttons consistent and centered within columns */
+.btn{display:inline-flex; align-items:center; justify-content:center}
+.btn-primary{padding:0.6rem 1rem}
+
+/* Tidy up list bullets in case defaults show up */
+ul{margin:0; padding:0}
+
+

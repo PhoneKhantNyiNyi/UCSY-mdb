@@ -1,0 +1,9 @@
+{
+    "gitdoc.enabled": true,
+
+    "extension-uninstaller.skip": [
+    "github.copilot"
+    ]
+}
+
+

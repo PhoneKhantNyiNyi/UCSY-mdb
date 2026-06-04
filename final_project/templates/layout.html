@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+	<link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
+	<title>{% block title %}Ucsy mdb{% endblock %}</title>
+</head>
+<body>
+	<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+		<div class="container">
+			<a class="navbar-brand" href="/">Ucsy mdb</a>
+			<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+				<span class="navbar-toggler-icon"></span>
+			</button>
+
+			<div class="collapse navbar-collapse" id="mainNavbar">
+				<ul class="navbar-nav me-auto mb-2 mb-lg-0">
+					<li class="nav-item">
+						<a class="nav-link {% if request.path == '/' %}active{% endif %}" href="/">Home</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link {% if request.path == '/form' %}active{% endif %}" href="/form">Form</a>
+					</li>
+					<li class="nav-item dropdown">
+						<a class="nav-link dropdown-toggle" href="#" id="majorsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+							Majors
+						</a>
+						<ul class="dropdown-menu" aria-labelledby="majorsDropdown">
+							<li><form action="/software-engineering" method="post"><button class="dropdown-item" type="submit">Software Engineering</button></form></li>
+							<li><form action="/cyber-security" method="post"><button class="dropdown-item" type="submit">Cyber Security</button></form></li>
+							<li><form action="/knowledge-engineering" method="post"><button class="dropdown-item" type="submit">Knowledge Engineering</button></form></li>
+							<li><form action="/business-information-systems" method="post"><button class="dropdown-item" type="submit">Business Information Systems</button></form></li>
+						</ul>
+					</li>
+				</ul>
+
+				<div class="d-flex align-items-center">
+					<button id="themeToggle" class="theme-toggle" title="Toggle theme">🌙</button>
+				</div>
+			</div>
+		</div>
+	</nav>
+
+	{% block header %}{% endblock %}
+
+	<main class="{% block main_class %}container mt-4{% endblock %}">
+		{% block content %}{% endblock %}
+	</main>
+
+	<footer class="site-footer text-center mt-4 mb-4">
+		<div class="container">
+			<p>&copy; 2026 Ucsy mdb. All rights reserved.</p>
+		</div>
+	</footer>
+
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+	<script>
+		(function(){
+			const toggle = document.getElementById('themeToggle');
+			if(!toggle) return;
+			const root = document.documentElement;
+			const setIcon = ()=>{ toggle.textContent = root.classList.contains('theme-dark') ? '☀️' : '🌙' };
+			const saved = localStorage.getItem('ucsy-theme');
+			if(saved === 'dark') root.classList.add('theme-dark');
+			setIcon();
+			toggle.addEventListener('click', ()=>{
+				root.classList.toggle('theme-dark');
+				localStorage.setItem('ucsy-theme', root.classList.contains('theme-dark') ? 'dark' : 'light');
+				setIcon();
+			});
+		})();
+	</script>
+	{% block extra_scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,52 @@
+{% extends "layout.html" %}
+
+{% block title %}Ucsy mdb{% endblock %}
+
+{% block header %}
+<header class="container mt-4">
+    <section class="hero-mini rounded p-4 text-white">
+        <h2 class="mb-2">Discover your major</h2>
+        <p class="mb-0">Quickly view insights from seniors and decide which major suits you best.</p>
+    </section>
+</header>
+{% endblock %}
+
+{% block content %}
+<div class="row row-cols-1 row-cols-md-2 g-4 mt-3">
+    <div class="col">
+        <form action="/software-engineering" method="post">
+            <button class="btn btn-primary btn-lg w-100" type="submit">Software Engineering</button>
+        </form>
+    </div>
+    <div class="col">
+        <form action="/cyber-security" method="post">
+            <button class="btn btn-primary btn-lg w-100" type="submit">Cyber Security</button>
+        </form>
+    </div>
+    <div class="col">
+        <form action="/knowledge-engineering" method="post">
+            <button class="btn btn-primary btn-lg w-100" type="submit">Knowledge Engineering</button>
+        </form>
+    </div>
+    <div class="col">
+        <form action="/business-information-systems" method="post">
+            <button class="btn btn-primary btn-lg w-100" type="submit">Business Information Systems</button>
+        </form>
+    </div>
+    <div class="col">
+        <form action="/high-performance-computing" method="post">
+            <button class="btn btn-primary btn-lg w-100" type="submit">High Performance Computing</button>
+        </form>
+    </div>
+    <div class="col">
+        <form action="/embedded-systems" method="post">
+            <button class="btn btn-primary btn-lg w-100" type="submit">Embedded Systems</button>
+        </form>
+    </div>
+    <div class="col">
+        <form action="/computer-communication-networks" method="post">
+            <button class="btn btn-primary btn-lg w-100" type="submit">Computer Communication and Networks</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
